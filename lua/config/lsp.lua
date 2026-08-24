@@ -10,6 +10,7 @@ vim.lsp.enable({
 	"leanls",
 	"lua-language-server",
 	"tailwindcss-language-server",
+	"tinymist",
 	"pyright",
 	"rust_analyzer",
 	"tailwindcss",
