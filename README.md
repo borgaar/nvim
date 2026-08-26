@@ -50,6 +50,7 @@ The following are the config's dependencies:
     - `tar` (GNU Tar)
     - `curl` (cURL)
     - `tree-sitter` ([Tree-sitter CLI v0.26.1+](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md))
+        -  Tree-sitter must **NOT** be installed from npm.
     - `go` ([Go CLI](https://go.dev/doc/install))
     - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
     - `npm` ([npm CLI](https://github.com/npm/cli))
