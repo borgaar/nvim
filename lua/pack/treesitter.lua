@@ -1,0 +1,28 @@
+local parsers = {
+	"bash",
+	"c",
+	"c_sharp",
+	"cpp",
+	"css",
+	"diff",
+	"gitcommit",
+	"html",
+	"javascript",
+	"json",
+	"lua",
+	"luadoc",
+	"markdown",
+	"markdown_inline",
+	"python",
+	"query",
+	"rust",
+	"toml",
+	"tsx",
+	"typescript",
+	"vim",
+	"vimdoc",
+	"xml",
+	"yaml",
+}
+
+require("nvim-treesitter").install(parsers)

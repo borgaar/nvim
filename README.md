@@ -11,37 +11,63 @@ config.
 
 This config is built mainly for Arch-based Linux distributions, but may work on many
 other distributions (no guarantees provided). I have no clue about this config's MacOS
-and Windows support (so assume unsupported). The install script does have some logic to
-support MacOS, but this remains untested as I do not own a Mac to test it with.
+and Windows support (so assume unsupported). The install script only works on Arch-based
+Linux distributions.
+
+## Language servers and parsers
+
+The language servers and parsers for the following languages are installed by default:
+
+| Language | Mason package | Language server |
+| --- | --- | --- |
+| Bash | bash-language-server | bashls |
+| C | clangd | clangd |
+| C++ | clangd | clangd |
+| C# | csharp-language-server | csharp_ls |
+| CSS | css-lsp | cssls |
+| Go | gopls | gopls
+| HTML | html-lsp | html |
+| JavaScript | vtsls | vtsls |
+| JSON | json-lsp | jsonls |
+| JSX | vtsls | vtsls |
+| Lua | lua-language-server | lua_ls |
+| Markdown | marksman | marksman |
+| Python | pyright | pyright |
+| Rust | rust-analyzer | rust_analyzer |
+| TOML | taplo | taplo |
+| Tailwind CSS | tailwindcss-language-server | tailwindcss |
+| TypeScript | vtsls | vtsls |
+| TSX | vtsls | vtsls |
+| XML | lemminx | lemminx |
+| YAML | yaml-language-server | yamlls |
 
 ## Dependencies
 
-The following are the config's dependencies, bar language server binaries and plugins
-installed through [lazy.nvim](https://github.com/folke/lazy.nvim):
+The following are the config's dependencies:
 
-- [Neovim v0.12.0+](https://neovim.io)
-- [Tree-sitter CLI v0.26.1+](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md)
-- A C compiler in your PATH.
+- [Neovim v0.11.0+](https://neovim.io)
+- In you PATH:
+    - `tar` (GNU Tar)
+    - `curl` (cURL)
+    - `tree-sitter` ([Tree-sitter CLI v0.26.1+](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md))
+    - `go` ([Go CLI](https://go.dev/doc/install))
+    - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
+    - `npm` ([npm CLI](https://github.com/npm/cli))
+
+The installation script (see [_Installation: Method A_](#method-a)) should automatically
+install all the required dependencies. The Go, npm, and .NET CLIs are used to install the
+language server binaries.
 
 ## Installation
 
-There are multiple ways of installing the config. Method A is automatic and recommended.
+There are multiple ways of installing the config. Method A is automatic and recommended
+if supported by your system.
 
-### Method A (Linux and MacOS only) (automatic) (recommended)
-
-> [!WARNING]
-> This script installs Neovim from your distro's official repository, and as of
-> 2026-08-09, Neovim v0.12.0+ is relatively new. Therefore, many distributions, most
-> notably Debian and Ubuntu LTS and probably many more, might not have Neovim v0.12.0+
-> in order to uphold their security and stability guarantee. In such cases an older
-> version of Neovim will be installed and this **will** cause issues unless you manually
-> install a more up-to-date version (v0.12.0+) from somewhere else.
+### Method A (Arch-based Linux distros only) (automatic) (recommended) <a name="method-a" />
 
 The command below executes an install script and should automagically install the Neovim
-config and its dependencies, except the language server binaries. It works on Linux
-distributions using `pacman`, `apt`, or `dnf` as package managers and (maybe) MacOS with
-[Homebrew](https://brew.sh). A backup of your current Neovim config is automatically
-created before installation happens.
+config and its dependencies. It only works on Arch-based Linux distributions using `pacman`. A backup
+of your current Neovim config is automatically created before installation happens.
 
 ```bash
 curl -L "https://raw.githubusercontent.com/borgaar/nvim/main/install.sh" | /bin/bash
@@ -52,16 +78,17 @@ curl -L "https://raw.githubusercontent.com/borgaar/nvim/main/install.sh" | /bin/
 > [!WARNING]
 > Do **not** install Tree-sitter CLI from NPM.
 
-0. Create a backup of your current config if you have one:
-    ```bash
-    mv "$HOME/.config/nvim" "$HOME/.config/nvim.backup"
-    ```
+0. Create a backup of your current config if you have one: ```bash mv
+   "$HOME/.config/nvim" "$HOME/.config/nvim.backup" ```
 1. Make sure you have Neovim v0.12.0+. If not, [install
    it](https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package).
-1. Install Tree-sitter CLI v0.26.1+. It can probably be found in your distribution's
-   official repositories. If not, follow [these
-   instructions](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md).
-1. Install the Neovim config:
-    ```bash
-    git clone "https://github.com/borgaar/nvim" "$HOME/.config/nvim"
-    ```
+1. Make sure you have installed the following and that they are in your PATH:
+    - `tar` (GNU Tar)
+    - `curl` (cURL)
+    - `tree-sitter` ([Tree-sitter CLI v0.26.1+](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md))
+        -  Do **NOT** install Tree-sitter from npm.
+    - `go` ([Go CLI](https://go.dev/doc/install))
+    - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
+    - `npm` ([npm CLI](https://github.com/npm/cli))
+1. Install the Neovim config itself: ```bash git clone "https://github.com/borgaar/nvim"
+   "$HOME/.config/nvim" ```

@@ -47,39 +47,11 @@ else
 	log "No preexisting Neovim config found. Continuing without backup..."
 fi
 
-arch_install() {
-	execute sudo pacman -S --needed --noconfirm "$@"
-}
-
-debian_install() {
-	execute sudo apt-get update
-	execute sudo apt-get install -y "$@"
-}
-
-fedora_install() {
-	execute sudo dnf install -y "$@"
-}
-
-mac_install() {
-	execute brew install "$@" --yes
-}
-
-pkgs=(git neovim tree-sitter-cli)
+pkgs=(git neovim tree-sitter-cli dotnet-sdk go npm tar curl)
 
 log "Installing dependencies: ${pkgs[*]}"
 
-if command -v pacman >/dev/null 2>&1; then
-	arch_install "${pkgs[@]}"
-elif command -v apt-get >/dev/null 2>&1; then
-	debian_install "${pkgs[@]}"
-elif command -v dnf >/dev/null 2>&1; then
-	fedora_install "${pkgs[@]}"
-elif command -b brew >/dev/null 2>&1; then
-	mac_install "${pkgs[@]}"
-else
-	err "No supported package manager found."
-	exit 1
-fi
+execute sudo pacman -Sy --needed --noconfirm "${pkgs[@]}"
 
 log "Installing Neovim config"
 execute git clone "https://github.com/borgaar/nvim" "$NEOVIM_CONFIG"

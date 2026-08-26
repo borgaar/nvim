@@ -1,22 +1,5 @@
 -- Advertise cmp's extra client capabilities to every server
-vim.lsp.config("*", {
-	capabilities = require("cmp_nvim_lsp").default_capabilities(),
-})
-
-vim.lsp.enable({
-	"clangd",
-	"vscode-json-language-server",
-	"lemminx",
-	"leanls",
-	"lua-language-server",
-	"tailwindcss-language-server",
-	"tinymist",
-	"pyright",
-	"rust_analyzer",
-	"tailwindcss",
-	"vtsls",
-	"stylua",
-})
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("config.lsp", { clear = true }),

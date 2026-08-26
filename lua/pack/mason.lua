@@ -1,0 +1,22 @@
+require("mason").setup()
+require("mason-lspconfig").setup({
+	ensure_installed = {
+		"clangd",
+		"jsonls",
+		"lemminx",
+		"lua_ls",
+		"pyright",
+		"gopls",
+		"rust_analyzer",
+		"tailwindcss",
+		"tinymist",
+		"vtsls",
+		"bashls",
+		"cssls",
+		"csharp_ls",
+		"html",
+		"marksman",
+		"taplo",
+		"yamlls",
+	},
+})
