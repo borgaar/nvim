@@ -20,6 +20,7 @@ local parsers = {
 	"toml",
 	"tsx",
 	"typescript",
+	"typst",
 	"vim",
 	"vimdoc",
 	"xml",
