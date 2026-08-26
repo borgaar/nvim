@@ -45,7 +45,7 @@ The language servers and parsers for the following languages are installed by de
 
 The following are the config's dependencies:
 
-- [Neovim v0.11.0+](https://neovim.io)
+- [Neovim v0.12.0+](https://neovim.io)
 - In you PATH:
     - `tar` (GNU Tar)
     - `curl` (cURL)
