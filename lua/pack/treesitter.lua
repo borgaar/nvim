@@ -6,6 +6,7 @@ local parsers = {
 	"css",
 	"diff",
 	"gitcommit",
+	"go",
 	"html",
 	"javascript",
 	"json",
