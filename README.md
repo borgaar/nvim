@@ -78,8 +78,10 @@ curl -L "https://raw.githubusercontent.com/borgaar/nvim/main/install.sh" | /bin/
 > [!WARNING]
 > Do **not** install Tree-sitter CLI from NPM.
 
-0. Create a backup of your current config if you have one: ```bash mv
-   "$HOME/.config/nvim" "$HOME/.config/nvim.backup" ```
+0. Create a backup of your current config if you have one:
+    ```bash
+    mv "$HOME/.config/nvim" "$HOME/.config/nvim.backup"
+    ```
 1. Make sure you have Neovim v0.12.0+. If not, [install
    it](https://github.com/neovim/neovim/blob/master/INSTALL.md#install-from-package).
 1. Make sure you have installed the following and that they are in your PATH:
