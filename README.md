@@ -90,5 +90,7 @@ curl -L "https://raw.githubusercontent.com/borgaar/nvim/main/install.sh" | /bin/
     - `go` ([Go CLI](https://go.dev/doc/install))
     - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
     - `npm` ([npm CLI](https://github.com/npm/cli))
-1. Install the Neovim config itself: ```bash git clone "https://github.com/borgaar/nvim"
-   "$HOME/.config/nvim" ```
+1. Install the Neovim config itself:
+    ```bash
+    git clone "https://github.com/borgaar/nvim" "$HOME/.config/nvim"
+    ```
