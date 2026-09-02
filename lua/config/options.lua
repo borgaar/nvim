@@ -23,3 +23,6 @@ vim.opt.scrolloff = 4
 vim.opt.sidescrolloff = 4
 
 vim.opt.updatetime = 50
+
+-- `tinymist preview` needs this
+vim.opt.backupcopy = "yes"
