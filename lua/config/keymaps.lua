@@ -33,9 +33,10 @@ end
 vim.keymap.set("n", "<leader>d", toggle_split_orientation, { desc = "Toggle split orientation" })
 
 local function open_terminal_rightmost()
-	vim.cmd("botright 120vnew")
-	vim.cmd("terminal")
-	vim.cmd("startinsert")
+	local width = math.floor(vim.o.columns / 2)
+	vim.cmd("botright " .. width .. "vnew")
+	vim.cmd.terminal()
+	vim.cmd.startinsert()
 end
 
 vim.keymap.set("n", "<leader>t", open_terminal_rightmost, { desc = "Open a terminal on the right" })
