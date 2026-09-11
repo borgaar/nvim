@@ -24,6 +24,7 @@ vim.pack.add({
 	{ src = "https://github.com/voldikss/vim-floaterm" },
 	{ src = "https://github.com/mason-org/mason.nvim" },
 	{ src = "https://github.com/mason-org/mason-lspconfig.nvim" },
+	{ src = "https://github.com/scalameta/nvim-metals" },
 })
 
 require("pack.editor")
@@ -36,3 +37,4 @@ require("pack.colorscheme")
 require("pack.which-key")
 require("pack.windows")
 require("pack.mason")
+require("pack.metals")

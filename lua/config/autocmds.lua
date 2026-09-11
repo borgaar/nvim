@@ -15,3 +15,13 @@ vim.api.nvim_create_autocmd("FileChangedShell", {
 		vim.v.fcs_choice = "reload"
 	end,
 })
+
+-- disable autocomplete in prompt windows like telescope
+vim.api.nvim_create_autocmd("FileType", {
+	group = group,
+	callback = function(ev)
+		if vim.bo[ev.buf].buftype == "prompt" then
+			vim.bo[ev.buf].autocomplete = false
+		end
+	end,
+})

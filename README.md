@@ -17,8 +17,7 @@ Linux distributions.
 ## Language servers and parsers
 
 The language servers and parsers for the following languages are installed by default.
-Every server is installed through Mason, except `metals`, which is installed with
-[coursier](https://get-coursier.io) (`cs install metals`).
+Every server is installed automatically installed through Mason.
 
 | Language | Mason package | Language server |
 | --- | --- | --- |
@@ -36,7 +35,7 @@ Every server is installed through Mason, except `metals`, which is installed wit
 | Markdown | marksman | marksman |
 | Python | pyright | pyright |
 | Rust | rust-analyzer | rust_analyzer |
-| Scala | (coursier, not Mason) | metals |
+| Scala | (nvim-metals, not Mason) | metals |
 | TOML | taplo | taplo |
 | Tailwind CSS | tailwindcss-language-server | tailwindcss |
 | TypeScript | vtsls | vtsls |
@@ -57,11 +56,11 @@ The following are the config's dependencies:
     - `go` ([Go CLI](https://go.dev/doc/install))
     - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
     - `npm` ([npm CLI](https://github.com/npm/cli))
-    - `cs` ([coursier](https://get-coursier.io/docs/cli-installation)) — only needed for
-      Scala; install Metals with `cs install metals`
+    - `coursier` ([coursier](https://get-coursier.io/docs/cli-installation)) — only needed for
+      Scala language server support (metals).
 
 The installation script (see [_Installation: Method A_](#method-a)) should automatically
-install all the required dependencies. The Go, npm, and .NET CLIs are used to install the
+install all the required dependencies (except coursier). The Go, npm, and .NET CLIs are used to install the
 language server binaries.
 
 ## Installation
@@ -72,7 +71,7 @@ if supported by your system.
 ### Method A (Arch-based Linux distros only) (automatic) (recommended) <a name="method-a" />
 
 The command below executes an install script and should automagically install the Neovim
-config and its dependencies. It only works on Arch-based Linux distributions using `pacman`. A backup
+config and its dependencies (except coursier). It only works on Arch-based Linux distributions using `pacman`. A backup
 of your current Neovim config is automatically created before installation happens.
 
 ```bash
@@ -82,7 +81,7 @@ curl -L "https://raw.githubusercontent.com/borgaar/nvim/main/install.sh" | /bin/
 ## Method B (manual)
 
 > [!WARNING]
-> Do **not** install Tree-sitter CLI from NPM.
+> Do **not** install Tree-sitter CLI from npm.
 
 0. Create a backup of your current config if you have one:
     ```bash
@@ -98,8 +97,8 @@ curl -L "https://raw.githubusercontent.com/borgaar/nvim/main/install.sh" | /bin/
     - `go` ([Go CLI](https://go.dev/doc/install))
     - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
     - `npm` ([npm CLI](https://github.com/npm/cli))
-    - `cs` ([coursier](https://get-coursier.io/docs/cli-installation)) — only needed for
-      Scala; install Metals with `cs install metals`
+    - `coursier` ([coursier](https://get-coursier.io/docs/cli-installation)) — only needed for
+      Scala language server support (metals).
 1. Install the Neovim config itself:
     ```bash
     git clone "https://github.com/borgaar/nvim" "$HOME/.config/nvim"

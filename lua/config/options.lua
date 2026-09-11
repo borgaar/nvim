@@ -30,5 +30,8 @@ vim.o.completeopt = "menuone,noselect,popup,fuzzy"
 vim.o.complete = ".^5,w^5,b^5,u^5,o"
 vim.o.pummaxwidth = 60
 
+-- nvim-metals shows setup messages from a FileType autocmd, which `F` suppresses
+vim.opt.shortmess:remove("F")
+
 -- `tinymist preview` needs this
 vim.o.backupcopy = "yes"

@@ -1,5 +1,3 @@
-vim.lsp.enable("metals")
-
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("config.lsp", { clear = true }),
 	callback = function(ev)
