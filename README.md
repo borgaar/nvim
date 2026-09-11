@@ -16,7 +16,9 @@ Linux distributions.
 
 ## Language servers and parsers
 
-The language servers and parsers for the following languages are installed by default:
+The language servers and parsers for the following languages are installed by default.
+Every server is installed through Mason, except `metals`, which is installed with
+[coursier](https://get-coursier.io) (`cs install metals`).
 
 | Language | Mason package | Language server |
 | --- | --- | --- |
@@ -34,6 +36,7 @@ The language servers and parsers for the following languages are installed by de
 | Markdown | marksman | marksman |
 | Python | pyright | pyright |
 | Rust | rust-analyzer | rust_analyzer |
+| Scala | (coursier, not Mason) | metals |
 | TOML | taplo | taplo |
 | Tailwind CSS | tailwindcss-language-server | tailwindcss |
 | TypeScript | vtsls | vtsls |
@@ -54,6 +57,8 @@ The following are the config's dependencies:
     - `go` ([Go CLI](https://go.dev/doc/install))
     - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
     - `npm` ([npm CLI](https://github.com/npm/cli))
+    - `cs` ([coursier](https://get-coursier.io/docs/cli-installation)) — only needed for
+      Scala; install Metals with `cs install metals`
 
 The installation script (see [_Installation: Method A_](#method-a)) should automatically
 install all the required dependencies. The Go, npm, and .NET CLIs are used to install the
@@ -93,6 +98,8 @@ curl -L "https://raw.githubusercontent.com/borgaar/nvim/main/install.sh" | /bin/
     - `go` ([Go CLI](https://go.dev/doc/install))
     - `dotnet` ([.NET CLI](https://learn.microsoft.com/en-us/dotnet/core/install/))
     - `npm` ([npm CLI](https://github.com/npm/cli))
+    - `cs` ([coursier](https://get-coursier.io/docs/cli-installation)) — only needed for
+      Scala; install Metals with `cs install metals`
 1. Install the Neovim config itself:
     ```bash
     git clone "https://github.com/borgaar/nvim" "$HOME/.config/nvim"

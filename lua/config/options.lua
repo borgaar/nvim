@@ -1,28 +1,34 @@
-vim.opt.number = true
-vim.opt.relativenumber = true
+vim.o.number = true
+vim.o.relativenumber = true
 
-vim.opt.tabstop = 4
-vim.opt.softtabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.expandtab = true
+vim.o.tabstop = 4
+vim.o.softtabstop = 4
+vim.o.shiftwidth = 4
+vim.o.expandtab = true
 
-vim.opt.swapfile = false
-vim.opt.undofile = true
+vim.o.swapfile = false
+vim.o.undofile = true
 
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
-vim.opt.hlsearch = false
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.hlsearch = false
 
-vim.opt.termguicolors = true
-vim.opt.signcolumn = "yes"
-vim.opt.colorcolumn = "88"
-vim.opt.textwidth = 88
-vim.opt.wrap = false
+vim.o.termguicolors = true
+vim.o.signcolumn = "yes"
+vim.o.colorcolumn = "88"
+vim.o.textwidth = 88
+vim.o.wrap = false
 
-vim.opt.scrolloff = 4
-vim.opt.sidescrolloff = 4
+vim.o.scrolloff = 4
+vim.o.sidescrolloff = 4
 
-vim.opt.updatetime = 50
+vim.o.updatetime = 50
+
+vim.o.autocomplete = true
+vim.o.autocompletedelay = 50
+vim.o.completeopt = "menuone,noselect,popup,fuzzy"
+vim.o.complete = ".^5,w^5,b^5,u^5,o"
+vim.o.pummaxwidth = 60
 
 -- `tinymist preview` needs this
-vim.opt.backupcopy = "yes"
+vim.o.backupcopy = "yes"

@@ -15,11 +15,3 @@ vim.api.nvim_create_autocmd("FileChangedShell", {
 		vim.v.fcs_choice = "reload"
 	end,
 })
-
--- reload qflist on diagnostic change
-vim.api.nvim_create_autocmd("DiagnosticChanged", {
-	group = group,
-	callback = function()
-		vim.diagnostic.setqflist({ open = false })
-	end,
-})

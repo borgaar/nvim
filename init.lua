@@ -1,9 +1,9 @@
--- Must precede lazy.nvim, which resolves plugin `keys` specs at setup time
+-- Must precede plugin setup, which resolves keymaps at setup time
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 require("config.options")
 require("config.keymaps")
-require("config.keymaps_lsp")
 require("config.autocmds")
 require("config.pack")
+require("config.lsp")

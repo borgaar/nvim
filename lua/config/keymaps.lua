@@ -53,3 +53,26 @@ vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll down, centered" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up, centered" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result, centered" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result, centered" })
+
+vim.keymap.set("i", "<Tab>", function()
+	return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>"
+end, { expr = true, desc = "Next completion item" })
+vim.keymap.set("i", "<S-Tab>", function()
+	return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>"
+end, { expr = true, desc = "Previous completion item" })
+
+vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+
+vim.keymap.set("n", "[e", function()
+	vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Previous error" })
+vim.keymap.set("n", "]e", function()
+	vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Next error" })
+
+vim.keymap.set("n", "[w", function()
+	vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.WARN })
+end, { desc = "Previous warning" })
+vim.keymap.set("n", "]w", function()
+	vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.WARN })
+end, { desc = "Next warning" })

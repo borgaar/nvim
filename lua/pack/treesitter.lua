@@ -32,6 +32,7 @@ require("nvim-treesitter").install(parsers)
 
 -- automatically start treesitter highlighting for all installed parsers
 vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("pack.treesitter", { clear = true }),
 	callback = function(args)
 		local lang = vim.treesitter.language.get_lang(args.match) or args.match
 		if vim.treesitter.language.add(lang) then
