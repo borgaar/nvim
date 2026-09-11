@@ -12,3 +12,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end, { buf = ev.buf, desc = "Go to references" })
 	end,
 })
+
+-- metals is not handled by mason
+require("config.metals")
