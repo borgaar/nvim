@@ -8,6 +8,7 @@ local parsers = {
 	"gitcommit",
 	"go",
 	"html",
+	"java",
 	"javascript",
 	"json",
 	"lua",

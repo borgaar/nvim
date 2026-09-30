@@ -41,8 +41,10 @@ end
 
 vim.keymap.set("n", "<leader>t", open_terminal_rightmost, { desc = "Open a terminal on the right" })
 
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+-- "x", not "v": in Select mode (snippet placeholders) a typed key must replace
+-- the selection instead of moving lines
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
 -- expr, so a count reaches J instead of being swallowed by the mark
 vim.keymap.set("n", "J", function()

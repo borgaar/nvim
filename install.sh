@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -Eeu
+set -Eeuo pipefail
 
 NEOVIM_CONFIG="$HOME/.config/nvim"
 NEOVIM_BACKUP="$NEOVIM_CONFIG.backup"
@@ -47,11 +47,40 @@ else
 	log "No preexisting Neovim config found. Continuing without backup..."
 fi
 
-pkgs=(git neovim tree-sitter-cli dotnet-sdk go npm tar curl)
+# Runtimes the language servers are built/run with, the tools Telescope and
+# conform.nvim shell out to, and the archive tools Mason needs to unpack packages.
+pkgs=(
+	git
+	neovim
+	tree-sitter-cli
+	dotnet-sdk
+	go
+	npm
+	python
+	jdk21-openjdk
+	rust
+	tar
+	unzip
+	curl
+	ripgrep
+	fd
+	prettier
+	stylua
+	ruff
+	clang
+)
 
 log "Installing dependencies: ${pkgs[*]}"
 
 execute sudo pacman -Sy --needed --noconfirm "${pkgs[@]}"
+
+# Not packaged for Arch; conform.nvim formats shell scripts with it.
+if command -v shuck >/dev/null 2>&1; then
+	log "shuck is already installed. Skipping..."
+else
+	log "Installing shuck (shell formatter) with cargo"
+	execute cargo install shuck-cli
+fi
 
 log "Installing Neovim config"
 execute git clone "https://github.com/borgaar/nvim" "$NEOVIM_CONFIG"

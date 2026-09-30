@@ -2,6 +2,8 @@ local prettier = { "prettier" }
 
 require("conform").setup({
 	formatters_by_ft = {
+		c = { "clang_format" },
+		cpp = { "clang_format" },
 		lua = { "stylua" },
 		json = prettier,
 		jsonc = prettier,
@@ -9,6 +11,7 @@ require("conform").setup({
 		javascriptreact = prettier,
 		typescript = prettier,
 		typescriptreact = prettier,
+		python = { "ruff_format", "ruff_organize_imports" },
 		sh = { "shuck" },
 	},
 	format_on_save = {
@@ -16,6 +19,14 @@ require("conform").setup({
 		lsp_format = "fallback",
 	},
 	formatters = {
+		clang_format = {
+			prepend_args = function(_, ctx)
+				if vim.fs.find(".clang-format", { path = ctx.dirname, upward = true })[1] then
+					return { "--style=file" }
+				end
+				return { "--style={ BasedOnStyle: LLVM, IndentWidth: 4 }" }
+			end,
+		},
 		shuck = {
 			command = "shuck",
 			args = { "format", "--stdin-filename", "$FILENAME" },
