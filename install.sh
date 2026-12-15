@@ -68,6 +68,7 @@ pkgs=(
 	stylua
 	ruff
 	clang
+	wget
 )
 
 log "Installing dependencies: ${pkgs[*]}"
